@@ -1,75 +1,33 @@
-# Programs and Automation
+# devHunt
 
-This folder brings together personal programs, helper tools, bots, games, and small utilities for everyday use, automation, and creative experiments. The projects are intentionally designed to be fairly self-contained and can run with Python, Node.js, PowerShell, or other local tools depending on their purpose.
+A collection of independent tools, games, and experiments. Each project has
+its own runtime and setup instructions; use the README or configuration in
+that project's folder rather than expecting one shared install command.
 
-## Overview
+## Projects
 
-This directory contains several categories of projects:
+| Folder | Description | Getting started |
+| --- | --- | --- |
+| [`cli/`](cli/) | A launcher and collection of Node.js command-line tools for developer tasks, file management, personal utilities, and security. | See [`cli/README.md`](cli/README.md) for requirements, installation, and commands. |
+| [`desktop-cat/`](desktop-cat/) | A Windows desktop companion with animated cat sprites and a transparent overlay. | See [`desktop-cat/README.md`](desktop-cat/README.md) for dependencies and startup instructions. |
+| [`games/`](games/) | Standalone Python games, including Area51, Dinorunner, LehrerFluch, MatchaRun, and Snake. | Check the selected game's source and assets for its individual requirements and launch method. |
+| [`shell-befehle/`](shell-befehle/) | PowerShell helpers and everyday Windows commands. | See [`shell-befehle/README.md`](shell-befehle/README.md); the main toolbox is `shell_toolbox.ps1`. |
 
-- Bots and automation for information gathering, processing, and output
-- Command-line tools for recurring tasks in everyday development work
-- Small games and interactive experiments
-- Practical Windows shell helpers
-- Personal prototypes and mini-tools
+## Requirements
 
-## Structure
+The tools use different runtimes. The CLI collection requires Node.js 18 or
+newer and npm. Desktop Cat and the games are Python projects; their dependency
+and platform requirements may differ. PowerShell helpers are intended for
+Windows.
 
-### `bots/`
-This is where automated programs live. They often handle tasks such as fetching data, processing information, or generating reports. The content is usually logic- and workflow-oriented and can function as lightweight background or runtime tools.
+## Working with a project
 
-### `cli/`
-This area contains command-line utilities for tasks like file organization, analysis, conversion, checking, and helper functions. Many projects here are compact and focused on a specific problem.
+1. Open the relevant project folder.
+2. Read its README and inspect its configuration.
+3. Install only that project's dependencies.
+4. Follow its documented start command and review any actions that modify files,
+   access the network, or interact with the local system.
 
-### `desktop-cat/`
-A personal desktop project with its own interface or interactive application. It shows that visual or system-level experiments can also be part of this workspace.
-
-### `games/`
-Games and playful projects, including smaller finished projects and experiments using different techniques and design ideas.
-
-### `shell-befehle/`
-A collection of PowerShell helpers and everyday tools for Windows environments. The main entry point is the file `shell_toolbox.ps1`.
-
-## Typical Technology Stack
-
-- Python for bots, data processing, and automation
-- Node.js and JavaScript for CLI tools and small server environments
-- PowerShell for Windows automation and system commands
-- Game and UI prototypes depending on project needs
-- local configuration files such as `config.json`, `requirements.txt`, or similar
-
-## How I start a project
-
-Each project can have its own dependencies and startup flow. In general:
-
-1. Read the project README
-2. Check the relevant configuration or dependency files
-3. Install the required packages or libraries
-4. Run the startup command for that project
-
-### Python projects
-
-```bash
-pip install -r requirements.txt
-python main.py
-```
-
-### Node.js projects
-
-```bash
-npm install
-npm start
-```
-
-### PowerShell helpers
-
-```powershell
-.\shell_toolbox.ps1
-```
-
-## Notes
-
-- Some projects require API keys, local paths, or configuration values.
-- This information should not be hardcoded in the source but provided through `config.json`, environment variables, or local files.
-- If a project has its own structure with multiple files or subfolders, that project README is the most important reference.
-
-This directory serves as a collection of practical, self-developed tools and experiments, with a focus on useful automation, CLI helpers, and small personal applications.
+Some utilities handle credentials or can change or remove local data. Keep
+secrets out of source control and use each tool only with systems and files you
+are authorized to access.

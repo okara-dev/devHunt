@@ -263,6 +263,16 @@ async function handleStats(targetPath) {
 }
 
 async function main() {
+  if (process.env.INIT_CWD) {
+    try {
+      process.chdir(process.env.INIT_CWD);
+    } catch (error) {
+      console.error(`${colors.red}❌ Cannot use npm invocation directory: ${error.message}${colors.reset}`);
+      process.exitCode = 1;
+      return;
+    }
+  }
+
   showBanner();
   showHelp();
 

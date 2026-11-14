@@ -28,6 +28,8 @@ stats ./Documents
 organize C:\Users\Name\Downloads
 ```
 
+Without a path, commands use the directory from which the CLI was invoked. This also applies when starting it through npm, which otherwise runs scripts from the package directory.
+
 Use `help` for commands. `preview` and `stats` are read-only. `organize` permanently moves files after `yes` or `y` confirmation. After `npm link`, use `folder-organizer`.
 
 ## Technology

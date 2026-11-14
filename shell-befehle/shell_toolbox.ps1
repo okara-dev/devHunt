@@ -1,177 +1,170 @@
 # PowerShell-Profil: Microsoft.PowerShell_profile.ps1
-# A-Z Shell Toolbox (bereinigt: nur Terminal-Support + Öffnen)
+# Shell Toolbox (aussagekräftige Funktionsnamen, alles klein)
 
 Remove-Item Alias:h -ErrorAction SilentlyContinue -Force
 Remove-Item Alias:r -ErrorAction SilentlyContinue -Force
 
 function shell {
-    Write-Host "[SHELL] Verfuegbare Funktionen:" -ForegroundColor Cyan
+    Clear-Host
+    Write-Host "========================================" -ForegroundColor Gray
+    Write-Host "           SHELL TOOLBOX" -ForegroundColor Cyan
+    Write-Host "========================================" -ForegroundColor Gray
     Write-Host ""
-    Write-Host "a  - Akkustatus anzeigen" -ForegroundColor Green
-    Write-Host "b  - KI oeffnen (DeepSeek)" -ForegroundColor Green
-    Write-Host "c  - Taschenrechner im Browser" -ForegroundColor Green
-    Write-Host "d  - Google Kalender oeffnen" -ForegroundColor Green
-    Write-Host "e  - GitHub oeffnen" -ForegroundColor Green
-    Write-Host "f  - Zum Home-Verzeichnis wechseln" -ForegroundColor Green
-    Write-Host "g  - Screensaver starten" -ForegroundColor Green
-    Write-Host "h  - Ordnergroesse anzeigen" -ForegroundColor Green
-    Write-Host "i  - Passwort-Generator" -ForegroundColor Green
-    Write-Host "j  - Notenpunkte berechnen" -ForegroundColor Green
-    Write-Host "k  - Zu Projekt-Ordner wechseln" -ForegroundColor Green
-    Write-Host "l  - PC neustarten" -ForegroundColor Green
-    Write-Host "m  - Speedtest" -ForegroundColor Green
-    Write-Host "n  - Office oeffnen" -ForegroundColor Green
-    Write-Host "o  - Spiele im Browser oeffnen" -ForegroundColor Green
-    Write-Host "p  - Google Colab oeffnen" -ForegroundColor Green
+    Write-Host "=== BROWSER & WEB ===" -ForegroundColor DarkCyan
+    Write-Host "  ki             - KI (DeepSeek)" -ForegroundColor Green
+    Write-Host "  chatgpt        - ChatGPT" -ForegroundColor Green
+    Write-Host "  taschenrechner - Taschenrechner (Desmos)" -ForegroundColor Green
+    Write-Host "  kalender       - Google Kalender" -ForegroundColor Green
+    Write-Host "  github         - GitHub" -ForegroundColor Green
+    Write-Host "  colab          - Google Colab" -ForegroundColor Green
+    Write-Host "  gmail          - Gmail" -ForegroundColor Green
+    Write-Host "  youtube        - YouTube" -ForegroundColor Green
+    Write-Host "  twitch         - Twitch" -ForegroundColor Green
+    Write-Host "  dazn           - DAZN" -ForegroundColor Green
+    Write-Host "  earth          - Google Earth (Welt)" -ForegroundColor Green
+    Write-Host "  deepl          - DeepL Uebersetzer" -ForegroundColor Green
+    Write-Host "  chatpdf        - ChatPDF" -ForegroundColor Green
+    Write-Host "  canva          - Canva" -ForegroundColor Green
+    Write-Host "  cirkit         - Cirkit Designer" -ForegroundColor Green
+    Write-Host "  vpn            - Proton VPN (kostenlos)" -ForegroundColor Green
     Write-Host ""
+    Write-Host "=== SHOPPING ===" -ForegroundColor DarkCyan
+    Write-Host "  amazon         - Amazon" -ForegroundColor Green
+    Write-Host "  mediamarkt     - MediaMarkt" -ForegroundColor Green
+    Write-Host "  nvidia         - NVIDIA" -ForegroundColor Green
+    Write-Host ""
+    Write-Host "=== PROGRAMME ===" -ForegroundColor DarkCyan
+    Write-Host "  office         - Office (Word/Excel/...)" -ForegroundColor Green
+    Write-Host "  spiele         - Spiele im Browser" -ForegroundColor Green
+    Write-Host "  vscode         - VS Code" -ForegroundColor Green
+    Write-Host "  settings       - Windows-Einstellungen" -ForegroundColor Green
+    Write-Host ""
+    Write-Host "=== NAVIGATION ===" -ForegroundColor DarkCyan
+    Write-Host "  home           - Home-Verzeichnis" -ForegroundColor Green
+    Write-Host "  desktop        - Desktop-Verzeichnis" -ForegroundColor Green
+    Write-Host "  projekte       - Projekt-Ordner" -ForegroundColor Green
+    Write-Host ""
+    Write-Host "=== UTILS ===" -ForegroundColor DarkCyan
+    Write-Host "  c              - Screensaver" -ForegroundColor Green
+    Write-Host "  noten          - Notenpunkte berechnen" -ForegroundColor Green
+    Write-Host "  morse          - Text zu Morsecode" -ForegroundColor Green
 }
 
-function a {
-    $akku = Get-CimInstance -ClassName Win32_Battery
-    if ($akku) {
-        $prozent = $akku.EstimatedChargeRemaining
-        $ladezeit = $akku.EstimatedRunTime
+# --- BROWSER & WEB ---
 
-        if ($ladezeit -gt 1000) {
-            $zeit = "unendlich (Netzbetrieb)"
-        } elseif ($ladezeit -gt 0 -and $prozent -gt 5) {
-            $zeitBis5Prozent = $ladezeit * (($prozent - 5) / $prozent)
-            $stunden = [math]::Floor($zeitBis5Prozent / 60)
-            $minuten = [math]::Round($zeitBis5Prozent % 60)
-            if ($stunden -gt 0) {
-                if ($minuten -gt 0) { $zeit = "$stunden Std $minuten Min" }
-                else { $zeit = "$stunden Std" }
-            } else { $zeit = "$minuten Min" }
-        } elseif ($prozent -le 5) {
-            $zeit = "Weniger als 5 Prozent - PC geht gleich aus!"
-        } else { $zeit = "Wird geladen..." }
-
-        if ($prozent -ge 50) { $farbe = "Green" }
-        elseif ($prozent -ge 20) { $farbe = "Yellow" }
-        elseif ($prozent -ge 10) { $farbe = "DarkYellow" }
-        else { $farbe = "Red" }
-
-        Write-Host "[AKKU] $prozent%" -ForegroundColor $farbe
-        Write-Host "[RESTZEIT] $zeit" -ForegroundColor Yellow
-
-        $status = $akku.BatteryStatus
-        switch ($status) {
-            1 { $statusText = "Entladen" }
-            2 { $statusText = "Wird geladen" }
-            3 { $statusText = "Voll geladen" }
-            4 { $statusText = "Standby" }
-            default { $statusText = "Unbekannt" }
-        }
-        Write-Host "[STATUS] $statusText" -ForegroundColor Cyan
-    } else {
-        Write-Host "[PC] Kein Akku gefunden (Desktop-PC?)" -ForegroundColor Red
-    }
-}
-
-function b {
+function ki {
     Start-Process "https://chat.deepseek.com/"
     Write-Host "[KI] DeepSeek geoeffnet" -ForegroundColor Cyan
 }
 
-function c {
+function chatgpt {
+    Start-Process "https://chatgpt.com"
+    Write-Host "[CHATGPT] Geoeffnet" -ForegroundColor Cyan
+}
+
+function taschenrechner {
     Start-Process "https://www.desmos.com/scientific"
     Write-Host "[CALC] Taschenrechner (Desmos) geoeffnet" -ForegroundColor Cyan
 }
 
-function d {
+function kalender {
     Start-Process "https://calendar.google.com/calendar/u/0/r"
     Write-Host "[KALENDER] Google Kalender geoeffnet" -ForegroundColor Cyan
 }
 
-function e {
+function github {
     Start-Process "https://www.github.com"
     Write-Host "[GITHUB] Geoeffnet" -ForegroundColor Cyan
 }
 
-function f {
+function colab {
+    Start-Process "https://colab.research.google.com/"
+    Write-Host "[COLAB] Google Colab geoeffnet" -ForegroundColor Cyan
+}
+
+function gmail {
+    Start-Process "https://mail.google.com"
+    Write-Host "[GMAIL] Geoeffnet" -ForegroundColor Cyan
+}
+
+function youtube {
+    Start-Process "https://www.youtube.com"
+    Write-Host "[YOUTUBE] Geoeffnet" -ForegroundColor Cyan
+}
+
+function twitch {
+    Start-Process "https://www.twitch.tv"
+    Write-Host "[TWITCH] Geoeffnet" -ForegroundColor Cyan
+}
+
+function dazn {
+    Start-Process "https://www.dazn.com"
+    Write-Host "[DAZN] Geoeffnet" -ForegroundColor Cyan
+}
+
+function earth {
+    Start-Process "https://earth.google.com/web/"
+    Write-Host "[EARTH] Google Earth geoeffnet" -ForegroundColor Cyan
+    Write-Host "[TIPP] NASA Worldview: https://worldview.earthdata.nasa.gov/" -ForegroundColor DarkGray
+}
+
+function deepl {
+    Start-Process "https://www.deepl.com/translator"
+    Write-Host "[DEEPL] Uebersetzer geoeffnet" -ForegroundColor Cyan
+}
+
+function chatpdf {
+    Start-Process "https://www.chatpdf.com"
+    Write-Host "[CHATPDF] Geoeffnet" -ForegroundColor Cyan
+}
+
+function canva {
+    Start-Process "https://www.canva.com"
+    Write-Host "[CANVA] Geoeffnet" -ForegroundColor Cyan
+}
+
+function cirkit {
+    Start-Process "https://app.cirkitdesigner.com"
+    Write-Host "[CIRKIT] Cirkit Designer geoeffnet" -ForegroundColor Cyan
+}
+
+function vpn {
+    Start-Process "https://protonvpn.com/free-vpn"
+    Write-Host "[VPN] Proton VPN Free Seite geoeffnet" -ForegroundColor Cyan
+    Write-Host "[INFO] Kostenlos, unbegrenztes Datenvolumen, keine Werbung." -ForegroundColor DarkGray
+}
+
+# --- SHOPPING ---
+
+function amazon {
+    Start-Process "https://www.amazon.de"
+    Write-Host "[AMAZON] Geoeffnet" -ForegroundColor Cyan
+}
+
+function mediamarkt {
+    Start-Process "https://www.mediamarkt.de"
+    Write-Host "[MEDIAMARKT] Geoeffnet" -ForegroundColor Cyan
+}
+
+function nvidia {
+    Start-Process "https://www.nvidia.com/de-de/"
+    Write-Host "[NVIDIA] Geoeffnet" -ForegroundColor Cyan
+}
+
+# --- NAVIGATION ---
+
+function home {
     Set-Location "C:\Users\$env:USERNAME"
     Write-Host "[HOME] $(Get-Location)" -ForegroundColor Cyan
 }
 
-function g {
-    Clear-Host
-    Write-Host "[SCREENSAVER] Startet... (Strg+C zum Beenden)" -ForegroundColor Cyan
-    Start-Sleep -Seconds 2
-    $farben = @('Red','Green','Yellow','Blue','Magenta','Cyan','White')
-    $zeichen = @('#','*','+','.','o','O','@','%')
-    while ($true) {
-        $x = Get-Random -Minimum 0 -Maximum 80
-        $y = Get-Random -Minimum 0 -Maximum 20
-        $farbe = $farben | Get-Random
-        $z = $zeichen | Get-Random
-        [Console]::SetCursorPosition($x, $y)
-        Write-Host $z -ForegroundColor $farbe -NoNewline
-        Start-Sleep -Milliseconds (Get-Random -Minimum 10 -Maximum 100)
-    }
+function desktop {
+    $desktop = [Environment]::GetFolderPath("Desktop")
+    Set-Location $desktop
+    Write-Host "[DESKTOP] $(Get-Location)" -ForegroundColor Cyan
 }
 
-function h {
-    param([string]$pfad = ".")
-    if ($pfad -eq ".") { $pfad = (Get-Location).Path }
-    $groesse = Get-ChildItem -Path $pfad -Recurse -ErrorAction SilentlyContinue |
-               Measure-Object -Property Length -Sum
-    $gesamtMB = [math]::Round($groesse.Sum / 1MB, 2)
-    $gesamtGB = [math]::Round($groesse.Sum / 1GB, 2)
-    Write-Host "[ORDNER] $pfad" -ForegroundColor Cyan
-    Write-Host "[GROESSE] $gesamtMB MB ($gesamtGB GB)" -ForegroundColor Green
-}
-
-function i {
-    param([int]$laenge = 20)
-    $gross = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    $klein = "abcdefghijklmnopqrstuvwxyz"
-    $zahlen = "0123456789"
-    $sonder = "!@#$%^&*()-_=+[]{}|;:,.<>?/~"
-    $alle = $gross + $klein + $zahlen + $sonder
-
-    $passwort = ""
-    $passwort += $gross[(Get-Random -Maximum $gross.Length)]
-    $passwort += $klein[(Get-Random -Maximum $klein.Length)]
-    $passwort += $zahlen[(Get-Random -Maximum $zahlen.Length)]
-    $passwort += $sonder[(Get-Random -Maximum $sonder.Length)]
-
-    for ($k = 4; $k -lt $laenge; $k++) {
-        $passwort += $alle[(Get-Random -Maximum $alle.Length)]
-    }
-
-    $passwort = -join ($passwort.ToCharArray() | Sort-Object { Get-Random })
-    Write-Host $passwort -ForegroundColor Green
-    $passwort | Set-Clipboard
-    Write-Host "[PASSWORT] In Clipboard kopiert" -ForegroundColor DarkGray
-}
-
-function j {
-    param($max, $erreicht)
-    $p = ($erreicht / $max) * 100
-
-    if ($p -ge 95) { $note = 15 }
-    elseif ($p -ge 90) { $note = 14 }
-    elseif ($p -ge 85) { $note = 13 }
-    elseif ($p -ge 80) { $note = 12 }
-    elseif ($p -ge 75) { $note = 11 }
-    elseif ($p -ge 70) { $note = 10 }
-    elseif ($p -ge 65) { $note = 9 }
-    elseif ($p -ge 60) { $note = 8 }
-    elseif ($p -ge 55) { $note = 7 }
-    elseif ($p -ge 50) { $note = 6 }
-    elseif ($p -ge 45) { $note = 5 }
-    elseif ($p -ge 40) { $note = 4 }
-    elseif ($p -ge 33) { $note = 3 }
-    elseif ($p -ge 27) { $note = 2 }
-    elseif ($p -ge 20) { $note = 1 }
-    else { $note = 0 }
-
-    Write-Host "Erreicht: $erreicht von $max Punkten" -ForegroundColor Cyan
-    Write-Host "Prozent: $([math]::Round($p, 1))%" -ForegroundColor Yellow
-    Write-Host "Note: $note Notenpunkte" -ForegroundColor Green
-}
-
-function k {
+function projekte {
     param([string]$ordner = "")
     $basis = "C:\Projekte"
     if (-not (Test-Path $basis)) {
@@ -191,43 +184,9 @@ function k {
     Write-Host "[PROJEKT] Wechsel zu: $(Get-Location)" -ForegroundColor Cyan
 }
 
-function l {
-    Write-Host "[NEUSTART] PC wirklich neu starten? (j/n)" -ForegroundColor Red
-    $antwort = Read-Host
-    if ($antwort -eq "j") {
-        Write-Host "[NEUSTART] PC wird in 10 Sekunden neu gestartet... (Abbrechen mit shutdown /a)" -ForegroundColor Yellow
-        shutdown /r /t 10
-    } else {
-        Write-Host "[ABBRUCH] Vorgang abgebrochen" -ForegroundColor Yellow
-    }
-}
+# --- PROGRAMME ---
 
-function m {
-    Write-Host "[INTERNET] Teste Verbindung..." -ForegroundColor Cyan
-    $ping = Test-Connection -ComputerName google.de -Count 4 -ErrorAction SilentlyContinue
-    if ($ping) {
-        $durchschnitt = [math]::Round(($ping | Measure-Object -Property ResponseTime -Average).Average, 0)
-        Write-Host "[PING] $durchschnitt ms" -ForegroundColor Green
-    } else {
-        Write-Host "[FEHLER] Keine Internetverbindung!" -ForegroundColor Red
-        return
-    }
-    Write-Host "[SPEEDTEST] Messe Download..." -ForegroundColor Yellow
-    $url = "https://speedtest.tele2.net/10MB.zip"
-    $start = Get-Date
-    try {
-        Invoke-WebRequest -Uri $url -OutFile "$env:TEMP\speedtest.zip" -ErrorAction Stop
-        $ende = Get-Date
-        $dauer = ($ende - $start).TotalSeconds
-        $speed = [math]::Round(10 / $dauer, 2)
-        Write-Host "[DOWNLOAD] $speed MB/s" -ForegroundColor Green
-        Remove-Item "$env:TEMP\speedtest.zip" -Force -ErrorAction SilentlyContinue
-    } catch {
-        Write-Host "[WARNUNG] Speedtest fehlgeschlagen" -ForegroundColor Yellow
-    }
-}
-
-function n {
+function office {
     Write-Host "[OFFICE] Welches Programm?" -ForegroundColor Cyan
     Write-Host "1  Word" -ForegroundColor Yellow
     Write-Host "2  Excel" -ForegroundColor Green
@@ -247,7 +206,7 @@ function n {
     }
 }
 
-function o {
+function spiele {
     Write-Host "========================================" -ForegroundColor Gray
     Write-Host "           SPIELE IM BROWSER" -ForegroundColor Cyan
     Write-Host "========================================" -ForegroundColor Gray
@@ -278,7 +237,114 @@ function o {
     }
 }
 
-function p {
-    Start-Process "https://colab.research.google.com/"
-    Write-Host "[COLAB] Google Colab geoeffnet" -ForegroundColor Cyan
+function vscode {
+    if (Get-Command code -ErrorAction SilentlyContinue) {
+        Start-Process code
+        Write-Host "[VSCODE] Visual Studio Code geoeffnet" -ForegroundColor Cyan
+    } else {
+        Start-Process "https://code.visualstudio.com/"
+        Write-Host "[VSCODE] VS Code scheint nicht installiert. Download-Seite geoeffnet." -ForegroundColor Yellow
+    }
+}
+
+function settings {
+    Start-Process "ms-settings:"
+    Write-Host "[SETTINGS] Windows-Einstellungen geoeffnet" -ForegroundColor Cyan
+}
+
+# --- UTILS ---
+
+function c {
+    Clear-Host
+    Write-Host "[SCREENSAVER] Startet... (Strg+C zum Beenden)" -ForegroundColor Cyan
+    Start-Sleep -Seconds 2
+    $farben = @('Red','Green','Yellow','Blue','Magenta','Cyan','White')
+    $zeichen = @('#','*','+','.','o','O','@','%')
+    while ($true) {
+        $x = Get-Random -Minimum 0 -Maximum 80
+        $y = Get-Random -Minimum 0 -Maximum 20
+        $farbe = $farben | Get-Random
+        $z = $zeichen | Get-Random
+        [Console]::SetCursorPosition($x, $y)
+        Write-Host $z -ForegroundColor $farbe -NoNewline
+        Start-Sleep -Milliseconds (Get-Random -Minimum 10 -Maximum 100)
+    }
+}
+
+function noten {
+    param($max, $erreicht)
+    if (-not $max -or -not $erreicht) {
+        Write-Host "[NOTEN] Nutzung: noten <max> <erreicht>" -ForegroundColor Yellow
+        Write-Host "[NOTEN] Beispiel: noten 100 85" -ForegroundColor DarkGray
+        return
+    }
+    $p = ($erreicht / $max) * 100
+
+    if ($p -ge 95) { $note = 15 }
+    elseif ($p -ge 90) { $note = 14 }
+    elseif ($p -ge 85) { $note = 13 }
+    elseif ($p -ge 80) { $note = 12 }
+    elseif ($p -ge 75) { $note = 11 }
+    elseif ($p -ge 70) { $note = 10 }
+    elseif ($p -ge 65) { $note = 9 }
+    elseif ($p -ge 60) { $note = 8 }
+    elseif ($p -ge 55) { $note = 7 }
+    elseif ($p -ge 50) { $note = 6 }
+    elseif ($p -ge 45) { $note = 5 }
+    elseif ($p -ge 40) { $note = 4 }
+    elseif ($p -ge 33) { $note = 3 }
+    elseif ($p -ge 27) { $note = 2 }
+    elseif ($p -ge 20) { $note = 1 }
+    else { $note = 0 }
+
+    Write-Host "Erreicht: $erreicht von $max Punkten" -ForegroundColor Cyan
+    Write-Host "Prozent: $([math]::Round($p, 1))%" -ForegroundColor Yellow
+    Write-Host "Note: $note Notenpunkte" -ForegroundColor Green
+}
+
+function morse {
+    param([string]$text)
+    if (-not $text) {
+        Write-Host "[MORSE] Nutzung: morse <text>" -ForegroundColor Yellow
+        Write-Host "[MORSE] Beispiel: morse hallo welt" -ForegroundColor DarkGray
+        return
+    }
+
+    $morseTabelle = @{
+        'A' = '.-'; 'B' = '-...'; 'C' = '-.-.'; 'D' = '-..'; 'E' = '.'
+        'F' = '..-.'; 'G' = '--.'; 'H' = '....'; 'I' = '..'; 'J' = '.---'
+        'K' = '-.-'; 'L' = '.-..'; 'M' = '--'; 'N' = '-.'; 'O' = '---'
+        'P' = '.--.'; 'Q' = '--.-'; 'R' = '.-.'; 'S' = '...'; 'T' = '-'
+        'U' = '..-'; 'V' = '...-'; 'W' = '.--'; 'X' = '-..-'; 'Y' = '-.--'
+        'Z' = '--..'
+        '0' = '-----'; '1' = '.----'; '2' = '..---'; '3' = '...--'; '4' = '....-'
+        '5' = '.....'; '6' = '-....'; '7' = '--...'; '8' = '---..'; '9' = '----.'
+        '.' = '.-.-.-'; ',' = '--..--'; '?' = '..--..'; '!' = '-.-.--'
+        '/' = '-..-.'; '-' = '-....-'; '(' = '-.--.'; ')' = '-.--.-'
+        '@' = '.--.-.'; ':' = '---...'; ';' = '-.-.-.'; '=' = '-...-'
+        '+' = '.-.-.'; '"' = '.-..-.'; "'" = '.----.'
+    }
+
+    $text = $text.ToUpper()
+    $ausgabe = @()
+
+    foreach ($wort in $text -split '\s+') {
+        if ($wort -eq '') { continue }
+        $wortMorse = @()
+        foreach ($zeichen in $wort.ToCharArray()) {
+            if ($morseTabelle.ContainsKey([string]$zeichen)) {
+                $wortMorse += $morseTabelle[[string]$zeichen]
+            } else {
+                $wortMorse += '?'
+            }
+        }
+        $ausgabe += ($wortMorse -join ' ')
+    }
+
+    $ergebnis = $ausgabe -join ' / '
+
+    Write-Host "[MORSE] Eingabe: $text" -ForegroundColor Cyan
+    Write-Host "[MORSE] Code:    $ergebnis" -ForegroundColor Green
+    Write-Host "[MORSE] In Clipboard kopiert" -ForegroundColor DarkGray
+    $ergebnis | Set-Clipboard
 }
