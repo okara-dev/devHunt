@@ -1,0 +1,19 @@
+{
+  "name": "weather-3d-cli",
+  "version": "1.0.0",
+  "description": "Three-day hourly weather analysis across multiple forecast models",
+  "type": "module",
+  "bin": {
+    "weather-3d": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@iarna/toml": "^2.2.5"
+  }
+}

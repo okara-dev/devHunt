@@ -1,0 +1,19 @@
+{
+  "name": "rename-batch-cli",
+  "version": "1.0.0",
+  "description": "Batch rename files with regex, prefix, suffix, numbering or case",
+  "type": "module",
+  "bin": {
+    "rename-batch": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  }
+}

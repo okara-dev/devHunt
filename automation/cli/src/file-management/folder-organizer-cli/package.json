@@ -1,0 +1,23 @@
+{
+  "name": "folder-organizer-cli",
+  "version": "1.0.0",
+  "description": "Organize files with rules, previews, undo, and conflict handling",
+  "main": "bin/index.js",
+  "type": "module",
+  "bin": {
+    "folder-organizer": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@iarna/toml": "^2.2.5"
+  },
+  "keywords": ["cli", "folder", "organizer", "files", "sort", "categorize"],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

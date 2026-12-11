@@ -1,0 +1,19 @@
+{
+  "name": "repo-scan-cli",
+  "version": "1.0.0",
+  "description": "Scan folders recursively for project manifests and outdated dependencies",
+  "type": "module",
+  "bin": {
+    "repo-scan": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  }
+}

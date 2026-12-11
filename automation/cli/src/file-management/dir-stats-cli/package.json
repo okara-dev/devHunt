@@ -1,0 +1,16 @@
+{
+  "name": "dir-stats-cli",
+  "version": "1.0.0",
+  "description": "Visualize directory trees and report the largest files and folders",
+  "type": "module",
+  "bin": {
+    "dir-stats": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

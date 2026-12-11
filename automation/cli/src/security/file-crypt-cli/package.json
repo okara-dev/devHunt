@@ -1,0 +1,16 @@
+{
+  "name": "file-crypt-cli",
+  "version": "1.0.0",
+  "description": "Encrypt and decrypt files or directory contents using AES-256-GCM",
+  "type": "module",
+  "bin": {
+    "file-crypt": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

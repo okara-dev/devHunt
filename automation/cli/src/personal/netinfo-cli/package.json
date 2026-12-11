@@ -1,0 +1,20 @@
+{
+  "name": "netinfo-cli",
+  "version": "1.0.0",
+  "description": "Network diagnostics for listeners, interfaces, firewall, DNS, and routes",
+  "main": "bin/index.js",
+  "type": "module",
+  "bin": {
+    "netinfo": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "keywords": ["cli", "network", "port", "scanner", "ping", "dns"],
+  "author": "Onur Kara",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

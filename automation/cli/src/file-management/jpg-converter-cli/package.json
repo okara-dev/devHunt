@@ -1,0 +1,24 @@
+{
+  "name": "imgconvert-cli",
+  "version": "1.0.0",
+  "description": "Batch image conversion with resizing, profiles, and reports",
+  "main": "bin/index.js",
+  "type": "module",
+  "bin": {
+    "imgconvert": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "keywords": ["cli", "image", "converter", "jpg", "png", "sharp"],
+  "author": "Onur Kara",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "fast-glob": "^3.3.3",
+    "sharp": "^0.33.0"
+  }
+}

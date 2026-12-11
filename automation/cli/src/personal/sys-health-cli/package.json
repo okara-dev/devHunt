@@ -1,0 +1,16 @@
+{
+  "name": "sys-health-cli",
+  "version": "1.0.0",
+  "description": "Read-only system health dashboard for memory, processes, disks, and network interfaces",
+  "type": "module",
+  "bin": {
+    "sys-health": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

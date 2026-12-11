@@ -1,0 +1,19 @@
+{
+  "name": "doc-gen-cli",
+  "version": "1.0.0",
+  "description": "Generate Markdown API documentation for Python and JavaScript functions and classes",
+  "type": "module",
+  "bin": {
+    "doc-gen": "./bin/index.js"
+  },
+  "scripts": {
+    "start": "node bin/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "acorn": "^8.15.0"
+  }
+}
